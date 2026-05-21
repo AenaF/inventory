@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #1a1014;
+    background-image:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(120, 20, 35, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(80, 18, 28, 0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 50% 50%, rgba(45, 12, 20, 0.3) 0%, transparent 80%);
+    font-family: 'Poppins', sans-serif;
+}
+
+.overlay {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 60px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #c0404f;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(180,40,60,0.7), 0 0 20px rgba(180,40,60,0.4); }
+    to   { text-shadow: 0 0 18px rgba(200,50,70,1),   0 0 35px rgba(200,50,70,0.7); }
+}
+
+/* ── BACK BUTTON ── */
+.back-btn {
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(160, 50, 65, 0.5);
+    background: rgba(28, 14, 18, 0.85);
+    color: #d87880;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(139, 30, 46, 0.4);
+    border-color: rgba(200, 70, 85, 0.7);
+    color: #f0c8cc;
+    transform: translateY(-2px);
+}
+
+/* ── ADD TOP BUTTON ── */
+.add-top-btn {
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(40, 180, 55, 0.4);
+    background: rgba(40, 180, 55, 0.12);
+    color: #90f0a0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.add-top-btn:hover {
+    background: rgba(40, 180, 55, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(40, 180, 55, 0.2);
+}
+
+/* ── CARDS CONTAINER ── */
+.cards-container {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* ── PRODUCT CARD ── */
+.product-card {
+    background: rgba(28, 14, 18, 0.88);
+    border: 1px solid rgba(160, 50, 65, 0.3);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.product-card::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b1e2e, #c0404f, #8b1e2e, transparent);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200, 60, 80, 0.45);
+    box-shadow: 0 16px 45px rgba(0,0,0,0.65), 0 0 20px rgba(180, 40, 55, 0.12);
+}
+
+/* ── CARD TOP ── */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-id {
+    font-size: 12px;
+    color: rgba(200, 150, 155, 0.5);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* ── STOCK BADGE ── */
+.stock-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+.stock-ok {
+    background: rgba(40, 180, 55, 0.15);
+    border: 1px solid rgba(40, 180, 55, 0.3);
+    color: #90f0a0;
+}
+
+.stock-mid {
+    background: rgba(200, 160, 40, 0.15);
+    border: 1px solid rgba(200, 160, 40, 0.3);
+    color: #f0d890;
+}
+
+.stock-low {
+    background: rgba(200, 70, 85, 0.15);
+    border: 1px solid rgba(200, 70, 85, 0.35);
+    color: #f08090;
+}
+
+/* ── CARD CONTENT ── */
+.card-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f0c8cc;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.card-category {
+    font-size: 12px;
+    color: #9a7880;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: rgba(200, 160, 165, 0.6);
+    line-height: 1.6;
+    flex-grow: 1;
+    max-height: 62px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 4px 0;
+}
+
+/* ── CARD BOTTOM ── */
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(160, 50, 65, 0.2);
+}
+
+.card-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f0c8cc;
+    letter-spacing: 0.5px;
+}
+
+.card-stock {
+    font-size: 13px;
+    color: #9a7880;
+    font-weight: 500;
+}
+
+/* ── CARD ACTIONS ── */
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.card-cart-btn {
+    flex: 1;
+    text-decoration: none;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 160, 40, 0.4);
+    background: rgba(200, 160, 40, 0.1);
+    color: #f0d890;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s ease;
+}
+
+.card-cart-btn:hover {
+    background: rgba(200, 160, 40, 0.22);
+    transform: translateY(-2px);
+}
+
+.card-update-btn {
+    flex: 1;
+    text-decoration: none;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(160, 130, 40, 0.4);
+    background: rgba(160, 130, 40, 0.1);
+    color: #e0c870;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s ease;
+}
+
+.card-update-btn:hover {
+    background: rgba(160, 130, 40, 0.22);
+    transform: translateY(-2px);
+}
+
+.card-delete-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 70, 85, 0.4);
+    background: rgba(200, 70, 85, 0.1);
+    color: #f08090;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: auto;
+}
+
+.card-delete-btn:hover {
+    background: rgba(200, 70, 85, 0.22);
+    transform: translateY(-2px);
+}
+
+/* ── EMPTY / ERROR ── */
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #9a7880;
+    font-size: 15px;
+    padding: 60px 20px;
+    border: 1px dashed rgba(160, 50, 65, 0.3);
+    border-radius: 18px;
+    background: rgba(28, 14, 18, 0.5);
+}
+
+.error-msg {
+    grid-column: 1 / -1;
+    color: #f08090;
+    background: rgba(180, 40, 55, 0.18);
+    border: 1px solid rgba(180, 40, 55, 0.35);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ── POPUP ── */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+    backdrop-filter: blur(4px);
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.popup-card {
+    background: rgba(28, 14, 18, 0.97);
+    border: 1px solid rgba(160, 50, 65, 0.45);
+    border-radius: 20px;
+    padding: 45px 40px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.popup-overlay.active .popup-card {
+    transform: scale(1);
+}
+
+.popup-card::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8b1e2e, #c0404f, #8b1e2e, transparent);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+}
+
+.popup-icon {
+    font-size: 42px;
+    margin-bottom: 14px;
+    color: #c0404f;
+}
+
+.popup-card h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f0c8cc;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.popup-card p {
+    font-size: 14px;
+    color: #9a7880;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.popup-card p span {
+    color: #d87880;
+    font-weight: 600;
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.popup-cancel {
+    padding: 11px 28px;
+    border-radius: 10px;
+    border: 1px solid rgba(160, 50, 65, 0.4);
+    background: transparent;
+    color: #d87880;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: auto;
+}
+
+.popup-cancel:hover {
+    background: rgba(139, 30, 46, 0.25);
+    color: #f0c8cc;
+}
+
+.popup-confirm {
+    padding: 11px 28px;
+    border-radius: 10px;
+    border: 1px solid rgba(200, 70, 85, 0.4);
+    background: linear-gradient(135deg, #8b1e2e, #6b1220);
+    color: #fce8ea;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.35s ease;
+    width: auto;
+}
+
+.popup-confirm:hover {
+    background: linear-gradient(135deg, #a02535, #7d1628);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(180, 40, 55, 0.35);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width: 768px){
+    .overlay { padding: 25px 16px; }
+    .page-header h1 { font-size: 26px; }
+    .cards-container { grid-template-columns: 1fr; }
+}
